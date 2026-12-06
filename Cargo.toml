@@ -2,6 +2,7 @@
 name = "apk-fetch"
 version = "1.4.1"
 edition = "2024"
+description = "Download APKs from third-party mirrors"
 repository = "https://github.com/8LWXpg/apk-fetch"
 license = "MIT"
 

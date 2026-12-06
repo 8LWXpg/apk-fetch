@@ -9,9 +9,8 @@ use crate::common::{Arch, ProviderId};
 
 #[derive(Parser)]
 #[command(
-	name = "apk-fetch",
+	about,
 	version,
-	about = "Download APKs from third-party mirrors",
 	styles = get_styles(),
 	arg_required_else_help = true
 )]
