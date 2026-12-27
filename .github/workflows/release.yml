@@ -72,11 +72,8 @@ jobs:
           directory=${{ github.event.repository.name }}-${{ matrix.target }}
           mkdir $directory
           cp README.md LICENSE $directory
-          if [ -f target/${{ matrix.target }}/release/${{ github.event.repository.name }}.exe ]; then
-            cp target/${{ matrix.target }}/release/${{ github.event.repository.name }}.exe $directory
-          else
-            cp target/${{ matrix.target }}/release/${{ github.event.repository.name }} $directory
-          fi
+          file="target/${{ matrix.target }}/release/${{ github.event.repository.name }}"
+          cp "${file}.exe" "$directory" 2>/dev/null || cp "$file" "$directory"
           7z a -r $directory.zip $directory
 
       - uses: ncipollo/release-action@v1
